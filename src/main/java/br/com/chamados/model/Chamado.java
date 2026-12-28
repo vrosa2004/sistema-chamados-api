@@ -1,16 +1,30 @@
 package br.com.chamados.model;
 
 import br.com.chamados.exception.TransicaoStatusInvalidaException;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
+@Entity
 public class Chamado {
-    private long id;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String titulo;
     private String descricao;
+
+    @Enumerated(EnumType.STRING)
     private StatusChamado status;
+
+    @Embedded
     private Usuario solicitante;
     private LocalDateTime dataAbertura;
+
+    protected Chamado() {
+
+    }
 
     public long getId() {
         return id;
@@ -56,8 +70,7 @@ public class Chamado {
         this.dataAbertura = dataAbertura;
     }
 
-    public Chamado(long id, String titulo, String descricao, Usuario solicitante) {
-        this.id = id;
+    public Chamado(String titulo, String descricao, Usuario solicitante) {
         this.titulo = titulo;
         this.descricao = descricao;
         this.solicitante = solicitante;

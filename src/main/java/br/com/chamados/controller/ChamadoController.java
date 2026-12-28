@@ -30,4 +30,14 @@ public class ChamadoController {
     public Chamado abrirChamado(@RequestBody CriarChamadoRequest request) {
         return service.abrirChamado(request.titulo(), request.descricao());
     }
+
+    @PatchMapping("/{id}/iniciar")
+    public Chamado iniciarAtendimento(@PathVariable Long id) {
+        return service.iniciarAtendimento(id);
+    }
+
+    @PatchMapping("/{id}/concluir")
+    public Chamado concluirChamado(@PathVariable Long id) {
+        return service.concluirChamado(id);
+    }
 }
